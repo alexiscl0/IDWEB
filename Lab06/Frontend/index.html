@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Cursos | Panel académico</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Inicio">
+        <span class="brand-mark">C</span>
+        <span>Campus<span class="brand-light"> / Cursos</span></span>
+      </a>
+      <span class="api-status"><span class="status-dot"></span> API conectada</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">GESTIÓN ACADÉMICA</p>
+      <h1>Tus cursos,<br><span>en un solo lugar.</span></h1>
+      <p class="intro-copy">Consulta y administra los cursos registrados.</p>
+    </section>
+
+    <section class="content" aria-label="Administración de cursos">
+      <div class="section-heading">
+        <div>
+          <h2>Listado de cursos</h2>
+          <p id="course-count" class="muted">Cargando cursos…</p>
+        </div>
+        <button id="new-course" class="button button-primary" type="button">
+          <span aria-hidden="true">+</span> Nuevo curso
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Buscar por nombre, código o ID…" autocomplete="off">
+        </label>
+        <button id="refresh" class="button button-quiet" type="button">↻ <span>Actualizar</span></button>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Curso</th><th>Código</th><th>Créditos</th><th><span class="sr-only">Acciones</span></th></tr>
+          </thead>
+          <tbody id="course-list"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <strong>No encontramos cursos</strong>
+          <span>Prueba con otro término o agrega un curso nuevo.</span>
+        </div>
+      </div>
+    </section>
+    <footer>Panel académico <span>·</span> Datos conectados a la API de cursos</footer>
+  </main>
+
+  <dialog id="course-dialog">
+    <form id="course-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">ADMINISTRACIÓN</p><h2 id="dialog-title">Nuevo curso</h2></div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <label>Nombre del curso<input name="nombre" required maxlength="100" placeholder="Ej. Diseño web"></label>
+      <div class="form-row">
+        <label>Código<input name="codigo" required maxlength="30" placeholder="Ej. 1234"></label>
+        <label>Créditos<input name="creditos" type="number" required min="0" step="1" placeholder="3"></label>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-dialog" class="button button-quiet" type="button">Cancelar</button>
+        <button id="save-course" class="button button-primary" type="submit">Guardar curso</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
